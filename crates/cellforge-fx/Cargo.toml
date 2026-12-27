@@ -1,0 +1,12 @@
+[package]
+name = "cellforge-fx"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "CellForge TUI fx module"
+publish = false
+
+[dependencies]
+cellforge-core.workspace = true

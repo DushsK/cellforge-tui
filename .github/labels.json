@@ -1,0 +1,11 @@
+[
+  {"name":"good first issue","color":"7057ff","description":"Small change with a clear starting point"},
+  {"name":"help wanted","color":"008672","description":"Community implementation or verification welcome"},
+  {"name":"enhancement","color":"a2eeef","description":"New behavior or an extension to existing functionality"},
+  {"name":"bug","color":"d73a4a","description":"Unexpected behavior or regression"},
+  {"name":"documentation","color":"0075ca","description":"Guides, examples or API reference"},
+  {"name":"performance","color":"e99695","description":"Rendering cost, allocations or benchmarks"},
+  {"name":"accessibility","color":"5319e7","description":"Keyboard access, contrast, motion or readability"},
+  {"name":"widget","color":"0e8a16","description":"Controls, focus and component behavior"},
+  {"name":"theme","color":"fbca04","description":"Palette files, validation and color roles"}
+]

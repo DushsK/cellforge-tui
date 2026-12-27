@@ -1,0 +1,12 @@
+[package]
+name = "cellforge-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "CellForge TUI ui module"
+publish = false
+
+[dependencies]
+cellforge-core.workspace = true

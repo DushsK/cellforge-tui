@@ -1,0 +1,18 @@
+[package]
+name = "cellforge-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "CellForge TUI core module"
+publish = false
+
+[dependencies]
+compact_str = "0.10"
+unicode-segmentation = "1.14"
+unicode-width = "0.2.3"
+
+[[test]]
+name = "grid"
+path = "../../tests/grid.rs"

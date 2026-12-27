@@ -1,0 +1,14 @@
+[package]
+name = "cellforge-themes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "CellForge TUI themes module"
+publish = false
+
+[dependencies]
+cellforge-core.workspace = true
+toml = { version = "1.2", default-features = false, features = ["std", "parse", "serde"] }
+serde = { version = "1", features = ["derive"] }

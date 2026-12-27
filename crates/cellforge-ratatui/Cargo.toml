@@ -1,0 +1,21 @@
+[package]
+name = "cellforge-ratatui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "CellForge TUI ratatui module"
+publish = false
+
+[dependencies]
+cellforge-core = { workspace = true, optional = true }
+ratatui = { version = "0.30.2", optional = true, default-features = false }
+
+[features]
+bridge = ["dep:ratatui", "dep:cellforge-core"]
+
+[[example]]
+name = "bridge"
+path = "../../examples/bridge.rs"
+required-features = ["bridge"]

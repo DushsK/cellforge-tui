@@ -1,0 +1,32 @@
+[package]
+name = "cellforge-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "CellForge TUI cli module"
+publish = false
+
+[dependencies]
+cellforge-core.workspace = true
+cellforge-terminal.workspace = true
+cellforge-ui.workspace = true
+cellforge-themes.workspace = true
+cellforge-fx.workspace = true
+
+[dev-dependencies]
+criterion = { version = "0.8", default-features = false }
+
+[[bench]]
+name = "render"
+path = "../../benchmarks/render.rs"
+harness = false
+
+[[example]]
+name = "hello"
+path = "../../examples/hello.rs"
+
+[[example]]
+name = "counter"
+path = "../../examples/counter.rs"
