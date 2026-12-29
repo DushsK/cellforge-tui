@@ -1,23 +1,66 @@
-name: Manual release rehearsal
-on: workflow_dispatch
+name: Release artifacts
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - '.github/archive.py'
 permissions:
   contents: read
 jobs:
-  verify:
-    runs-on: ubuntu-latest
+  archive:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+          - os: macos-15
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - run: rustup update stable && rustup override set stable
-      - run: cargo test --locked --workspace --all-features
-      - name: Build with reproducible source paths
-        run: |
-          export RUSTFLAGS="--remap-path-prefix=$GITHUB_WORKSPACE=. --remap-path-prefix=$HOME=~"
-          cargo build --locked --release --workspace
-      - run: tar czf cellforge-linux-x86_64.tar.gz LICENSE README.md -C target/release cellforge-cli
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo +stable build --release --locked -p cellforge-cli --target ${{ matrix.target }}
+      - shell: bash
+        run: python3 .github/archive.py ${{ matrix.target }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: linux-review
-          path: cellforge-linux-x86_64.tar.gz
-          retention-days: 7
+          name: binary-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+  review:
+    needs: archive
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: binary-*
+          merge-multiple: true
+          path: dist
+      - name: Verify downloads and generate release notes
+        working-directory: dist
+        run: |
+          cat *.sha256 > SHA256SUMS
+          test "$(wc -l < SHA256SUMS)" -eq 5
+          sha256sum --check SHA256SUMS
+          base=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^ 2>/dev/null || true)
+          echo "## Changes since ${base:-project start}" > RELEASE.md
+          git log --no-merges --format='- %s (%h)' "${base:+$base..}HEAD" >> RELEASE.md
+          echo "Verify downloads with sha256sum -c SHA256SUMS." >> RELEASE.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-review
+          path: dist/

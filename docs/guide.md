@@ -2,7 +2,7 @@
 
 ## Draw and update
 
-Start with [counter](../examples/counter.rs). Implement Render for drawing and App for input. The first event supplies the viewport. A resize always schedules a frame. Return Update::Draw after a state change, Idle for ignored events and Quit to unwind. Input is a Crossterm event. The runtime drops key releases and intercepts Ctrl+C. Event::Tick carries elapsed time from startup while App::animating returns true. The loop polls until the frame deadline and sleeps up to 250 ms when idle. Expensive synchronous event handlers delay input.
+Start with [counter](../crates/cellforge-cli/examples/counter.rs). Implement Render for drawing and App for input. The first event supplies the viewport. A resize always schedules a frame. Return Update::Draw after a state change, Idle for ignored events and Quit to unwind. Input is a Crossterm event. The runtime drops key releases and intercepts Ctrl+C. Event::Tick carries elapsed time from startup while App::animating returns true. The loop polls until the frame deadline and sleeps up to 250 ms when idle. Expensive synchronous event handlers delay input.
 
 For headless output create Renderer::new(Size(80,24)), borrow frame(style), draw every visible element, then present(&mut recorder) with Recorder::default(). Each diff run starts at an absolute position. Zero-width continuation columns count toward the run length but emit no text. On output failure retry with a complete logical frame. Two equally sized grids remain allocated between draws.
 
@@ -18,7 +18,7 @@ A Widget draws with Paint(normal, highlight). Use Text, Panel, Separator, Status
 
 Sample Motion::at(elapsed, duration, reduced) each draw. Mix two RGB colors with blend(start,end,m.fade_in()) or reverse with fade_out(). smooth() gives a slow start and finish. ease_in() accelerates. progress draws directly into a buffer. typewriter returns a borrowed prefix. Reduced motion resolves to the end and the app can stop ticking. gradient paints a horizontal background.
 
-Copy [Custom.toml](../themes/Custom.toml), keep all ten keys and use quoted #RRGGBB hex triplets. background and surface are the canvas and panels. primary_text and secondary_text are reading colors. borders separates panels. accent marks selection. focus marks keyboard targets. success, warning and error are semantic indicators. Check the contrast of text on both backgrounds and the inverted selection. The parser rejects missing, extra, duplicate or malformed fields. Run `cargo run -p cellforge-cli -- demo --theme themes/Custom.toml`. File changes require restarting the CLI. Loaded themes switch live on page 4. Applications can call parse again before replacing their current palette.
+Copy [Custom.toml](../crates/cellforge-cli/themes/Custom.toml), keep all ten keys and use quoted #RRGGBB hex triplets. background and surface are the canvas and panels. primary_text and secondary_text are reading colors. borders separates panels. accent marks selection. focus marks keyboard targets. success, warning and error are semantic indicators. Check the contrast of text on both backgrounds and the inverted selection. The parser rejects missing, extra, duplicate or malformed fields. Run `cargo run -p cellforge-cli -- demo --theme crates/cellforge-cli/themes/Custom.toml`. File changes require restarting the CLI. Loaded themes switch live on page 4. Applications can call parse again before replacing their current palette.
 
 ## Bridge
 

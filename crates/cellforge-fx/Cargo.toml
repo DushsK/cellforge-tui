@@ -5,8 +5,15 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "CellForge TUI fx module"
-publish = false
+description = "Time-based animation and color interpolation for terminal cells"
+documentation = "https://docs.rs/cellforge-fx"
+readme = "README.md"
+keywords = ["tui", "terminal", "cellforge", "fx"]
+categories = ["command-line-interface"]
+publish = ["crates-io"]
+
+[package.metadata.docs.rs]
+all-features = true
 
 [dependencies]
 cellforge-core.workspace = true

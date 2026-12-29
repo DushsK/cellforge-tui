@@ -6,8 +6,8 @@ Start with stable Rust 1.101 or newer, rustfmt, Clippy and a linker. From the wo
 
 1. Reproduce the issue or describe the missing behavior. Pick a [task](COMMUNITY_TASKS.md) with a concrete acceptance test and agree on public API changes before large patches.
 2. For a widget, implement Widget::draw in cellforge-ui. Borrow input, accept Rect and Paint, keep mutable state outside draw. Follow Checkbox and Control. Include keyboard behavior, disabled state, a tiny area, wide text and a buffer snapshot. Demonstrate interaction in Showcase.
-3. For a theme, copy themes/Custom.toml, choose ten semantic RGB values and test it with --theme. Follow the [palette guide](docs/guide.md). Include normal and reduced palette observations.
-4. For an example, add examples/name.rs and a [[example]] entry in the consuming manifest with path="../../examples/name.rs". Set required-features for optional APIs. Run it with cargo run -p PACKAGE --example NAME. Link it from the README.
+3. For a theme, copy crates/cellforge-cli/themes/Custom.toml, choose ten semantic RGB values and test it with --theme. Follow the [palette guide](docs/guide.md). Include normal and reduced palette observations.
+4. For an example, add crates/cellforge-cli/examples/name.rs. Set required-features for optional APIs. Run it with cargo run -p PACKAGE --example NAME. Link it from the README.
 5. Keep Rust 2024 style. Document public contracts, bound external dimensions and propagate I/O errors. Avoid unsafe, global state and dependencies without a measured need. Keep Cargo.lock current.
 
 ## Local review gates

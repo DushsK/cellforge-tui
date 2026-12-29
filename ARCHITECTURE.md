@@ -22,4 +22,4 @@ Layout reserves fixed and minimum sizes in declaration order. The remaining cell
 
 Two dense grids trade predictable memory use for an O(width × height) comparison on every presentation. Terminal output scales with changed spans and style transitions. CPU benchmarks exclude terminal encoding. See [measurements](benchmarks/README.md).
 
-For a new device implement Backend. For a new component implement Widget. For an application start with [counter](examples/counter.rs). Keep framework-specific conversion in the optional adapter. See the [programming guide](docs/guide.md) for examples.
+For a new device implement Backend. For a new component implement Widget. For an application start with [counter](crates/cellforge-cli/examples/counter.rs). Keep framework-specific conversion in the optional adapter. See the [programming guide](docs/guide.md) for examples.

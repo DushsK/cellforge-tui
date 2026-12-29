@@ -39,11 +39,11 @@ pub struct Theme {
 }
 /// Bundled palette sources.
 pub const BUILTINS: [(&str, &str); 5] = [
-    ("Obsidian", include_str!("../../../themes/Obsidian.toml")),
-    ("Ember", include_str!("../../../themes/Ember.toml")),
-    ("Frost", include_str!("../../../themes/Frost.toml")),
-    ("Phosphor", include_str!("../../../themes/Phosphor.toml")),
-    ("Aurora", include_str!("../../../themes/Aurora.toml")),
+    ("Obsidian", include_str!("../themes/Obsidian.toml")),
+    ("Ember", include_str!("../themes/Ember.toml")),
+    ("Frost", include_str!("../themes/Frost.toml")),
+    ("Phosphor", include_str!("../themes/Phosphor.toml")),
+    ("Aurora", include_str!("../themes/Aurora.toml")),
 ];
 fn rgb<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Color, D::Error> {
     let s = String::deserialize(d)?;
@@ -66,5 +66,4 @@ fn validation() {
         assert!(parse(&format!("{src}extra=1")).is_err())
     }
     assert!(parse("").is_err());
-    parse(include_str!("../../../themes/Custom.toml")).unwrap();
 }

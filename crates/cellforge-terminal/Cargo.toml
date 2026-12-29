@@ -5,8 +5,15 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "CellForge TUI terminal module"
-publish = false
+description = "Crossterm sessions and a state-driven application loop"
+documentation = "https://docs.rs/cellforge-terminal"
+readme = "README.md"
+keywords = ["tui", "terminal", "cellforge", "terminal"]
+categories = ["command-line-interface"]
+publish = ["crates-io"]
+
+[package.metadata.docs.rs]
+all-features = true
 
 [dependencies]
 cellforge-core.workspace = true
@@ -14,4 +21,4 @@ crossterm = { version = "0.29", default-features = false, features = ["events", 
 
 [[example]]
 name = "restore"
-path = "../../tests/restore.rs"
+path = "examples/restore.rs"
