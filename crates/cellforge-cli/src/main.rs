@@ -366,3 +366,8 @@ fn clicking_empty_space_does_not_run_benchmarks() {
     d.click(1, 18);
     assert!(d.results.is_empty());
 }
+
+#[test]
+fn example_theme_loads() {
+    parse(include_str!("../themes/Custom.toml")).unwrap();
+}

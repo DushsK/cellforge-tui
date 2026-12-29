@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Bundle themes, examples, benchmarks and tests with their respective Cargo packages.
+- Add a headless job summary example and integration instructions.
+- Prepare native CLI archives with checksums and third-party notices.
+- Read the Showcase version from the package manifest.
+
 ## 0.1.0
 
 First source distribution of CellForge TUI.

@@ -5,8 +5,15 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "CellForge TUI cli module"
-publish = false
+description = "Interactive CellForge showcase and CPU profiler"
+documentation = "https://docs.rs/cellforge-cli"
+readme = "README.md"
+keywords = ["tui", "terminal", "cellforge", "cli"]
+categories = ["command-line-interface"]
+publish = ["crates-io"]
+
+[package.metadata.docs.rs]
+all-features = true
 
 [dependencies]
 cellforge-core.workspace = true
@@ -20,13 +27,13 @@ criterion = { version = "0.8", default-features = false }
 
 [[bench]]
 name = "render"
-path = "../../benchmarks/render.rs"
+path = "benches/render.rs"
 harness = false
 
 [[example]]
 name = "hello"
-path = "../../examples/hello.rs"
+path = "examples/hello.rs"
 
 [[example]]
 name = "counter"
-path = "../../examples/counter.rs"
+path = "examples/counter.rs"

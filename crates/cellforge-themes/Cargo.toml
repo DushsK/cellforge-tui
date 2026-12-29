@@ -5,8 +5,15 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "CellForge TUI themes module"
-publish = false
+description = "TOML palettes for CellForge terminal applications"
+documentation = "https://docs.rs/cellforge-themes"
+readme = "README.md"
+keywords = ["tui", "terminal", "cellforge", "themes"]
+categories = ["command-line-interface"]
+publish = ["crates-io"]
+
+[package.metadata.docs.rs]
+all-features = true
 
 [dependencies]
 cellforge-core.workspace = true

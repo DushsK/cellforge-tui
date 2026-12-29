@@ -4,7 +4,7 @@ CellForge is a modular Rust framework for terminal interfaces with a cell-based 
 
 ![CellForge Showcase switching between live frame timings, widgets, animation, themes, CPU benchmarks and keyboard help](assets/showcase.gif)
 
-[Terminal recording](assets/showcase.cast) · [Programming guide](docs/guide.md) · [Examples](examples)
+[Terminal recording](assets/showcase.cast) · [Programming guide](docs/guide.md) · [Examples](crates/cellforge-cli/examples)
 
 ## Features
 
@@ -15,20 +15,36 @@ CellForge is a modular Rust framework for terminal interfaces with a cell-based 
 - Choose one of five built-in palettes or load a TOML file.
 - Test rendering without a terminal using a recording backend.
 
+## When to use CellForge
+
+Use the core alone for headless rendering, or add widgets and an event loop independently. If your application already uses Ratatui, the [bridge example](crates/cellforge-ratatui/examples/bridge.rs) draws into a CellForge buffer and adds a Ratatui paragraph after export. Conversion allocates a new buffer. Choose a single owner for terminal I/O.
+
 ## Quick start
 
-Use Rust 1.101 or newer, edition 2024, and a native linker. Run these commands from the repository root.
+Use Rust 1.101 or newer, edition 2024, and a native linker. To try the interactive demo from a fresh checkout, run
 
 ```sh
-cargo run --locked -p cellforge-cli --example hello
+git clone https://github.com/chr0mzyy/cellforge-tui.git
+cd cellforge-tui
+cargo run --locked -p cellforge-cli -- demo
+```
+
+For a smaller example or a local installation, run
+
+```sh
+cargo install --locked --path crates/cellforge-cli
+cellforge-cli demo
+cargo run --locked -p cellforge-cli --example summary
 cargo run --locked -p cellforge-cli --example counter
 ```
 
-The [counter](examples/counter.rs) redraws on Enter and exits on q. The crates are unpublished. To use the core from a sibling Cargo project, add this entry under its dependencies.
+The [counter](crates/cellforge-cli/examples/counter.rs) redraws on Enter and exits on q. The crates are unpublished. To use the core from a sibling Cargo project, add this entry under its dependencies.
 
 ```toml
 cellforge-core = { path = "../cellforge-tui/crates/cellforge-core" }
 ```
+
+See [integration and registry instructions](docs/install.md) for cargo add, cargo install and external project examples.
 
 ## Minimal example
 
@@ -50,7 +66,7 @@ fn main() {
 ```sh
 cargo run -p cellforge-cli -- demo
 cargo run --release -p cellforge-cli -- demo --rgb --fps 60
-cargo run -p cellforge-cli -- demo --ascii --reduced-motion --theme themes/Custom.toml
+cargo run -p cellforge-cli -- demo --ascii --reduced-motion --theme crates/cellforge-cli/themes/Custom.toml
 ```
 
 Use a terminal of at least 56 × 18 cells. Press 1–6 or click a tab. Tab and Shift+Tab move focus in Widgets. Enter activates a control. Esc leaves the editor or closes a dialog. Q quits outside the editor. Ctrl+C exits anywhere.

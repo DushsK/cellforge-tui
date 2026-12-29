@@ -5,8 +5,15 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "CellForge TUI ui module"
-publish = false
+description = "Borrowed widgets, layout constraints and focus management"
+documentation = "https://docs.rs/cellforge-ui"
+readme = "README.md"
+keywords = ["tui", "terminal", "cellforge", "ui"]
+categories = ["command-line-interface"]
+publish = ["crates-io"]
+
+[package.metadata.docs.rs]
+all-features = true
 
 [dependencies]
 cellforge-core.workspace = true
