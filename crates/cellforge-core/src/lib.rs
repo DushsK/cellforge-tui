@@ -207,6 +207,22 @@ impl Buffer {
         }
     }
     /// Single line. Skip controls and isolated zero-width clusters. Return occupied width.
+    ///
+    /// Writing into a wide glyph's continuation column clears its entire span,
+    /// even if the leading column is outside the write rectangle.
+    ///
+    /// ```
+    /// use cellforge_core::{Buffer, Rect, Size, Style};
+    ///
+    /// let mut buffer = Buffer::new(Size(4, 1));
+    /// let style = Style::default();
+    /// assert_eq!(buffer.write(buffer.area(), "A界B", style), 4);
+    /// assert_eq!(buffer.snapshot(), "A界B");
+    ///
+    /// // Overwrite only column 2, the second column of 界.
+    /// assert_eq!(buffer.write(Rect(2, 0, 1, 1), "x", style), 1);
+    /// assert_eq!(buffer.snapshot(), "A xB");
+    /// ```
     pub fn write(&mut self, r: Rect, text: &str, style: Style) -> u16 {
         let r = r.intersect(self.area());
         if r.3 == 0 {
