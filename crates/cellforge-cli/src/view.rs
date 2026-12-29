@@ -34,9 +34,9 @@ impl Render for Demo {
             a.inset(2, 0),
             0,
             if self.ascii {
-                "<>  CELLFORGE   /   TUI  0.1.0"
+                concat!("<>  CELLFORGE   /   TUI  ", env!("CARGO_PKG_VERSION"))
             } else {
-                "◇  CELLFORGE   /   TUI  0.1.0"
+                concat!("◇  CELLFORGE   /   TUI  ", env!("CARGO_PKG_VERSION"))
             },
             Style {
                 bold: true,

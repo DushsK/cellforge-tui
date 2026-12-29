@@ -21,16 +21,16 @@ cellforge-cli demo
 The following commands require the registry release. Add only the modules your app needs.
 
 ```sh
-cargo add cellforge-core@0.1.0 cellforge-ui@0.1.0
-cargo add cellforge-terminal@0.1.0 cellforge-themes@0.1.0 cellforge-fx@0.1.0
-cargo add cellforge-ratatui@0.1.0 --features bridge
-cargo install --locked cellforge-cli --version 0.1.0
+cargo add cellforge-core@0.1.1 cellforge-ui@0.1.1
+cargo add cellforge-terminal@0.1.1 cellforge-themes@0.1.1 cellforge-fx@0.1.1
+cargo add cellforge-ratatui@0.1.1 --features bridge
+cargo install --locked cellforge-cli --version 0.1.1
 ```
 
 ## Maintainers
 
 All seven manifests inherit the workspace version, MIT license, repository and MSRV. For a registry rehearsal run `cargo package --workspace --locked` followed by `cargo publish --workspace --dry-run --locked`. The workspace simulation resolves unpublished sibling packages together. Build the documentation with `cargo doc --workspace --all-features --no-deps`. docs.rs enables all features including the optional bridge.
 
-Publish core first, then terminal, ui, fx, themes and ratatui in any order, then cli. Confirm each dependency is indexed before dependent packages. Obtain owner approval for the exact revision and versions before upload. The existing GitHub v0.1.0 tag predates packaging changes. Decide whether to use a patch version for the first registry upload.
+Publish core first, then terminal, ui, fx, themes and ratatui in any order, then cli. Confirm each dependency is indexed before dependent packages. Obtain owner approval for the exact revision and versions before upload. The first registry version is planned for 0.1.1.
 
 The Release artifacts workflow tests native builds on five runner configurations. It runs on relevant pull requests and manual dispatch. Download release-review, inspect RELEASE.md and verify SHA256SUMS from the extracted directory. Review third-party notices and obtain approval before distributing binaries. Public release creation is a separate owner decision.
