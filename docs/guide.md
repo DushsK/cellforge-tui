@@ -14,6 +14,26 @@ Frame and Layer are Buffer aliases. Overlay copies opaque spaces as well as text
 
 A Widget draws with Paint(normal, highlight). Use Text, Panel, Separator, StatusBar, ProgressBar, Gauge and Sparkline for display. Use Control::new(State::Focused) for the initial target. Keep one Control per Button, Checkbox, TextInput, List, Table or Tabs. Pass control.state to Button. Focus::step takes a disabled mask and reverse flag. Assign State::Focused to its selected index, State::Disabled to excluded controls and State::Normal to the rest. Control::handle accepts actions only while focused or active. Map arrows to Previous/Next with item count, Enter to Activate, Esc to Cancel, and Insert/Backspace to the active editor. For toggles read checked. For selectors read index. For a Modal retain focus in the dialog and restore the caller on close. The application owns hit testing and shortcut priority. See [Showcase](../crates/cellforge-cli/src/main.rs).
 
+### Follow the focus in the Widgets editor
+
+On page 2 of Showcase, Q quits or types a letter depending on the state of the text field. Starting with the demo just opened, press these keys in order:
+
+| Key | Focus index | State of the text field | Text | What happened |
+|---|---|---|---|---|
+| 2 | none | Normal | empty | The Widgets page opens with nothing focused |
+| Tab | 0, dialog button | Normal | empty | `Focus::step` picks the first enabled control |
+| Tab | 1, checkbox | Normal | empty | Focus moves on |
+| Tab | 2, text field | Focused | empty | The field is selected but not being edited |
+| Enter | 2 | Active | empty | `Activate` starts editing |
+| q | 2 | Active | `q` | The letter goes into the field |
+| Esc | 2 | Focused | `q` | `Cancel` stops editing. Focus and text stay |
+
+Press q once more and Showcase exits. The key handler looks for Q first, and lets it through only while the text field is Active. A field that is only Focused does not receive letters.
+
+Esc has three jobs, one per press: it stops editing, then clears the focus, then returns to page 1. If you check the checkbox, the dialog button is disabled and Tab skips index 0.
+
+The test `editor_routes_q_and_esc` in [Showcase](../crates/cellforge-cli/src/main.rs) covers this sequence.
+
 ## Effects and colors
 
 Sample Motion::at(elapsed, duration, reduced) each draw. Mix two RGB colors with blend(start,end,m.fade_in()) or reverse with fade_out(). smooth() gives a slow start and finish. ease_in() accelerates. progress draws directly into a buffer. typewriter returns a borrowed prefix. Reduced motion resolves to the end and the app can stop ticking. gradient paints a horizontal background.
