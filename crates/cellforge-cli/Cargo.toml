@@ -37,3 +37,8 @@ path = "examples/hello.rs"
 [[example]]
 name = "counter"
 path = "examples/counter.rs"
+
+[[example]]
+name = "count"
+path = "examples/count.rs"
+test = true
