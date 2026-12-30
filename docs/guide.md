@@ -20,6 +20,32 @@ Sample Motion::at(elapsed, duration, reduced) each draw. Mix two RGB colors with
 
 Copy [Custom.toml](../crates/cellforge-cli/themes/Custom.toml), keep all ten keys and use quoted #RRGGBB hex triplets. background and surface are the canvas and panels. primary_text and secondary_text are reading colors. borders separates panels. accent marks selection. focus marks keyboard targets. success, warning and error are semantic indicators. Check the contrast of text on both backgrounds and the inverted selection. The parser rejects missing, extra, duplicate or malformed fields. Run `cargo run -p cellforge-cli -- demo --theme crates/cellforge-cli/themes/Custom.toml`. File changes require restarting the CLI. Loaded themes switch live on page 4. Applications can call parse again before replacing their current palette.
 
+### Color output
+
+Buffers always hold RGB. The terminal session maps each color when it writes, using the `Palette` passed to `Session::enter`. `Palette::detect()` picks one from the environment:
+
+| Environment | Palette | Output |
+|---|---|---|
+| `COLORTERM` is `truecolor` or `24bit` | `Rgb` | The color unchanged |
+| Otherwise, `TERM` contains `256color` | `Indexed` | One of the 216 color cube entries, 16 to 231 |
+| Anything else | `Basic` | One of eight named colors. A channel counts as on from 110 |
+
+`Indexed` reduces each channel to six levels with integer division, then combines them:
+
+```text
+level = channel / 43                              (0 to 5)
+index = 16 + 36 * red + 6 * green + blue          (levels, not channels)
+```
+
+| RGB | Levels | Index |
+|---|---|---|
+| 0, 0, 0 | 0, 0, 0 | 16 |
+| 255, 0, 0 | 5, 0, 0 | 196 |
+| 128, 128, 128 | 2, 2, 2 | 102 |
+| 255, 255, 255 | 5, 5, 5 | 231 |
+
+Each level covers an equal slice of the channel, so 42 is still level 0 and 43 is level 1. This is not a nearest-color search: grays use the cube and never the grayscale ramp at 232 to 255, and two close RGB colors can share an index. Check a theme with `Palette::Indexed` if it depends on small differences. Pass a `Palette` yourself when detection is wrong, for example over a remote connection.
+
 ## Bridge
 
 Run `cargo run -p cellforge-ratatui --features bridge --example bridge`. The example exports an owned zero-origin buffer then draws a Ratatui Paragraph over its second row. The adapter targets Ratatui 0.30.2 with default features off. It maps RGB, bold, italic and underline. Continuation cells use Ratatui reset values. Ratatui owns its own widget, layout and backend lifecycle. There is no reverse conversion, named/indexed input, modifier removal, event sharing or automatic widget translation. Avoid two terminal sessions at once.
