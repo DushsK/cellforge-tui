@@ -137,5 +137,18 @@ fn fallback() {
         s::Color::AnsiValue(231)
     )
 }
+// Keep these values in step with the "Color output" tables in docs/guide.md.
+#[test]
+fn indexed_levels() {
+    for (color, index) in [
+        (Color(0, 0, 0), 16),
+        (Color(42, 42, 42), 16),
+        (Color(43, 43, 43), 59),
+        (Color(128, 128, 128), 102),
+        (Color(255, 0, 0), 196),
+    ] {
+        assert_eq!(Palette::Indexed.map(color), s::Color::AnsiValue(index));
+    }
+}
 mod runtime;
 pub use runtime::*;
