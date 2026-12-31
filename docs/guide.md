@@ -6,6 +6,20 @@ Start with [counter](../crates/cellforge-cli/examples/counter.rs). Implement Ren
 
 For headless output create Renderer::new(Size(80,24)), borrow frame(style), draw every visible element, then present(&mut recorder) with Recorder::default(). Each diff run starts at an absolute position. Zero-width continuation columns count toward the run length but emit no text. On output failure retry with a complete logical frame. Two equally sized grids remain allocated between draws.
 
+### Counting submissions
+
+Run `cargo run --locked -p cellforge-cli --example count`. The [example](../crates/cellforge-cli/examples/count.rs) implements Backend without terminal I/O. Its begin(reset) resets the per-presentation counters and records whether the renderer requires a full repaint. Each run increments the run count and adds the row slice length (including continuation columns) to the column count. finish() would flush a real backend; the counting backend needs no flush. The column total matches Renderer::present's return value.
+
+The example rebuilds an 8 × 2 ASCII frame on each presentation, then changes two separated characters in the top row. It checks and prints:
+
+```text
+initial: 2 runs, 16 columns (reset=true)
+identical: 0 runs, 0 columns (reset=false)
+sparse: 2 runs, 2 columns (reset=false)
+```
+
+The unchanged frame still begins and finishes a presentation but submits no runs.
+
 Use Rect(x,y,width,height) with zero-based half-open bounds. Rect::inset reserves outer margins before Panel and inner padding after it. split returns a fixed array. For example split(area, Axis::Vertical, [Constraint::Fixed(1), Constraint::Min(3), Constraint::Weight(2)]) reserves four rows where possible, then divides the remainder 1 to 2. Earlier reservations win at small sizes. Apply Text with Align::Center for alignment.
 
 Frame and Layer are Buffer aliases. Overlay copies opaque spaces as well as text. Later layers win. Write whole single-line strings so combining marks can be segmented with their base. Isolated zero-width clusters and control characters are ignored. Writing into one column of a wide span erases the entire old glyph. For example, write `A界B` into a four-column row, then write `x` into `Rect(2, 0, 1, 1)`; the snapshot changes from `A界B` to `A xB`. Column 1 becomes a space even though it lies outside the write rectangle. See the tested example on `Buffer::write` in [cellforge-core](../crates/cellforge-core/src/lib.rs). Font and emulator width tables can disagree, especially on emoji and ambiguous-width characters. Limit dimensions from external inputs before direct grid allocation.

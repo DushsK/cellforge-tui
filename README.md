@@ -36,9 +36,10 @@ cargo install --locked --path crates/cellforge-cli
 cellforge-cli demo
 cargo run --locked -p cellforge-cli --example summary
 cargo run --locked -p cellforge-cli --example counter
+cargo run --locked -p cellforge-cli --example count
 ```
 
-The [counter](crates/cellforge-cli/examples/counter.rs) redraws on Enter and exits on q. The crates are unpublished. To use the core from a sibling Cargo project, add this entry under its dependencies.
+The [counter](crates/cellforge-cli/examples/counter.rs) redraws on Enter and exits on q. The headless [count](crates/cellforge-cli/examples/count.rs) example shows how a custom backend measures changed runs and submitted columns. The crates are unpublished. To use the core from a sibling Cargo project, add this entry under its dependencies.
 
 ```toml
 cellforge-core = { path = "../cellforge-tui/crates/cellforge-core" }
