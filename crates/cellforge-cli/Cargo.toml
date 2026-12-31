@@ -42,3 +42,8 @@ path = "examples/counter.rs"
 name = "count"
 path = "examples/count.rs"
 test = true
+
+[[example]]
+name = "ruler"
+path = "examples/ruler.rs"
+test = true
