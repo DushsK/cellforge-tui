@@ -71,7 +71,7 @@ cargo run --release -p cellforge-cli -- demo --rgb --fps 60
 cargo run -p cellforge-cli -- demo --ascii --reduced-motion --theme crates/cellforge-cli/themes/Custom.toml
 ```
 
-Use a terminal of at least 56 × 18 cells. Press 1–6 or click a tab. Tab and Shift+Tab move focus in Widgets. Enter activates a control. Esc leaves the editor or closes a dialog. Q quits outside the editor. Ctrl+C exits anywhere.
+The demo fits in 40 × 12 cells. Below 56 columns or 18 rows, the header shows the current page above six numbered tabs. Press 1–6 or click a tab. Tab and Shift+Tab move focus in Widgets. Enter activates a control. Esc leaves the editor or closes a dialog. Q quits outside the editor. Ctrl+C exits anywhere.
 
 | Page | What to try |
 | --- | --- |

@@ -100,24 +100,27 @@ impl Demo {
         }
     }
     fn click(&mut self, x: u16, y: u16) {
-        if self.size.0 < 56 || self.size.1 < 18 {
+        let Some(layout) = view::Layout::new(self.size) else {
+            return;
+        };
+        let pos = Position(x, y);
+        if layout.tabs.contains(pos) {
+            self.goto(((usize::from(x) + 1) * NAV.len() - 1) / usize::from(layout.tabs.2));
             return;
         }
-        if y == 2 {
-            self.goto((((x as usize + 1) * 6 - 1) / self.size.0 as usize).min(5));
+        if !layout.content.contains(pos) {
             return;
         }
-        if x < 4 || x >= self.size.0 - 4 {
-            return;
-        }
+        let x = x - layout.content.0;
+        let y = y - layout.content.1;
         match self.nav.index {
             1 => {
                 let i = match y {
-                    6 => 0,
-                    8 => 1,
-                    10 => 2,
-                    12..=14 if x < self.size.0 / 2 => 3,
-                    12..=14 => 4,
+                    0 => 0,
+                    2 => 1,
+                    4 => 2,
+                    6..=8 if x < layout.content.2 / 2 => 3,
+                    6..=8 => 4,
                     _ => return,
                 };
                 if i == 0 && self.controls[1].checked {
@@ -126,14 +129,14 @@ impl Demo {
                 self.focus.0 = Some(i);
                 self.sync();
                 if i >= 3 {
-                    self.controls[i].index = (y - 12) as usize
+                    self.controls[i].index = (y - 6) as usize
                 } else {
                     self.activate();
                 }
             }
-            3 if (6..6 + self.themes.len() as u16).contains(&y) => self.theme = (y - 6) as usize,
-            2 if y == 6 && x < 28 => self.change(x < 16),
-            2 | 4 if y == 6 => self.activate(),
+            3 if usize::from(y) < self.themes.len() => self.theme = usize::from(y),
+            2 if y == 0 && x < 24 => self.change(x < 12),
+            2 | 4 if y == 0 => self.activate(),
             _ => (),
         }
     }
@@ -332,16 +335,86 @@ mod tests {
         };
         for (page, title) in NAV.iter().enumerate() {
             d.goto(page);
-            for size in [Size(1, 1), Size(56, 18), Size(120, 40)] {
+            for size in [
+                Size(1, 1),
+                Size(39, 12),
+                Size(40, 11),
+                Size(40, 12),
+                Size(40, 24),
+                Size(80, 12),
+                Size(55, 17),
+                Size(56, 18),
+                Size(120, 40),
+            ] {
                 let mut b = Buffer::new(size);
                 d.render(&mut b, &AppState::default());
                 let snapshot = b.snapshot();
                 assert!(snapshot.is_ascii());
-                if size.0 >= 56 {
+                if size.0 >= 40 && size.1 >= 12 {
                     assert!(snapshot.contains(&title.to_uppercase()))
+                } else if size.0 > 1 {
+                    assert!(snapshot.contains("Resize to 40 x 12"))
                 }
             }
         }
+    }
+    #[test]
+    fn compact_pages_keep_the_header_tabs_content_and_footer_separate() {
+        let mut d = Demo {
+            reduced: true,
+            themes: BUILTINS
+                .map(|(name, src)| (name, parse(src).unwrap()))
+                .into(),
+            results: vec!["   32.00    12.00    36.00     143.13".into(); 4],
+            ..Default::default()
+        };
+        d.update(Event::Input(Input::Resize(40, 12)));
+        let mut b = Buffer::new(d.size);
+        for (digit, row, expected) in [
+            ('1', 5, "FPS      FRAME    CHANGED  VIEWPORT"),
+            ('2', 10, "Motion            Layer    Opaque"),
+            ('3', 6, "Forging a new terminal experience..."),
+            ('4', 9, "Up/Down preview   Enter next theme"),
+            ('5', 8, "40    32.00    12.00    36.00     143.13"),
+            ('6', 10, "Ctrl+C              Quit anywhere"),
+        ] {
+            key(&mut d, K::Char(digit));
+            d.render(&mut b, &AppState::default());
+            let snapshot = b.snapshot();
+            let lines: Vec<_> = snapshot.lines().collect();
+            assert!(lines[0].contains(&NAV[d.nav.index].to_uppercase()));
+            assert!(lines[1].contains("1 Home") && lines[1].contains("6 Help"));
+            assert_eq!(lines[row].trim(), expected, "{snapshot}");
+            assert!(lines[11].trim_end().ends_with("Q quit"));
+        }
+    }
+
+    #[test]
+    fn compact_clicks_follow_tabs_and_controls_after_resize() {
+        let mut d = Demo::default();
+        d.update(Event::Input(Input::Resize(40, 12)));
+        for (page, x) in [0, 6, 13, 20, 26, 33].into_iter().enumerate() {
+            d.click(x, 1);
+            assert_eq!(d.nav.index, page);
+        }
+        d.click(8, 1);
+        d.click(10, 2);
+        assert!(d.modal);
+        key(&mut d, K::Esc);
+        d.click(19, 10);
+        assert_eq!(d.controls[3].index, 2);
+        d.click(20, 9);
+        assert_eq!(d.controls[4].index, 1);
+        d.click(17, 6);
+        key(&mut d, K::Char('界'));
+        d.update(Event::Input(Input::Resize(39, 12)));
+        d.click(0, 1);
+        assert_eq!(d.nav.index, 1);
+        d.update(Event::Input(Input::Resize(56, 18)));
+        assert_eq!(d.controls[2].value(), "界");
+        assert_eq!(d.controls[2].state, State::Active);
+        d.click(55, 2);
+        assert_eq!(d.nav.index, 5);
     }
     #[test]
     fn animation_clock() {
