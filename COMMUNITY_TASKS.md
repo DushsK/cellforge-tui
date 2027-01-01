@@ -1,6 +1,6 @@
 # Community tasks
 
-These are proposals, not assigned issues. Search existing discussions before starting. Each row describes one reviewable change. Paths are relative to the repository root.
+These are proposals, not assigned issues. Search [open issues](https://github.com/chr0mzyy/cellforge-tui/issues) and [pull requests](https://github.com/chr0mzyy/cellforge-tui/pulls) before starting. Each row describes one reviewable change. Paths are relative to the repository root.
 
 ## Widgets and themes
 
@@ -20,19 +20,14 @@ These are proposals, not assigned issues. Search existing discussions before sta
 | No application demonstrates moving layers | Add a draggable panel example | Keyboard movement works too and uncovers content without trails | crates/cellforge-cli/examples/layers.rs, crates/cellforge-cli/Cargo.toml | Medium |
 | Animation timing is embedded in Showcase | Add a stopwatch example | Pause stops ticks and resume excludes paused time | crates/cellforge-cli/examples/stopwatch.rs, crates/cellforge-cli/Cargo.toml | Easy |
 | Developers lack a real data example | Plot local numeric samples | Handle empty input, equal values and malformed rows with fixtures | crates/cellforge-cli/examples/series.rs, crates/cellforge-cli/Cargo.toml | Medium |
-| Palette fallback is difficult to predict | Document cube quantization | Verify black, red and white against Palette::map tests | docs/guide.md, crates/cellforge-terminal/src/lib.rs | Easy |
-| Focus ownership is spread across modules | Document one event trace | Show focus, state and value after Tab, Enter, q and Esc | docs/guide.md, crates/cellforge-cli/src/main.rs | Easy |
-| Adding a backend requires reading Session | Provide a counting backend example | Count runs and columns for initial, unchanged and sparse frames | crates/cellforge-cli/examples/count.rs, crates/cellforge-cli/Cargo.toml | Easy |
 
 ## Accessibility and Unicode
 
 | Problem | Expected result | Acceptance criteria | Suggested files | Difficulty |
 |---|---|---|---|---|
 | Focus can disappear without colors | Add a noncolor focus marker | Identify every focused control in text-only snapshots | crates/cellforge-ui/src/lib.rs, crates/cellforge-cli/src/view.rs | Medium |
-| Small screens only show a resize prompt | Add compact navigation | Reach all pages at 40 × 12 without overlap | crates/cellforge-cli/src/view.rs, crates/cellforge-cli/src/main.rs | Hard |
 | Fast metrics are hard to inspect | Add a freeze shortcut | Keep readings stable until resumed and document the shortcut | crates/cellforge-cli/src/main.rs, crates/cellforge-cli/src/view.rs | Easy |
 | Text selection currently requires external editing | Add grapheme-aware range selection | Shift+arrows and replacement preserve combining and ZWJ sequences | crates/cellforge-ui/src/control.rs, crates/cellforge-ui/src/lib.rs | Hard |
-| Width disagreements are hard to reproduce | Add a Unicode ruler example | Align markers after flags, emoji, CJK and combining accents and report expected columns | crates/cellforge-cli/examples/ruler.rs, crates/cellforge-cli/Cargo.toml | Easy |
 | Split writes of combining marks are easy to misuse | Document cluster boundaries | Add a tested comparison of complete and split grapheme writes | crates/cellforge-core/src/lib.rs, docs/guide.md | Easy |
 
 ## Platforms, testing and performance
